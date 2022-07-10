@@ -11,16 +11,21 @@ nano /etc/rc.conf
 nano /etc/resolv.conf
 
 nameserver 8.8.8.8
+
 nameserver 2001:4860:4860::8888
 
 mkdir -p /usr/local/etc/pkg/repos && cd /usr/local/etc/pkg/repos
+
 wget https://raw.githubusercontent.com/bshanh/freebsd/main/FreeBSD.conf
 
 + pkg update && pkg upgrade
+
 + freebsd-update fetch install
 
 pkg install wget curl ca_root_nss logrotate htop zip unzip smartmontools fio
+
 pkg install nsd nginx php81 php81-sqlite3 php81-bcmath php81-calendar php81-curl php81-exif php81-filter php81-gd php81-mbstring
+
 pkg install php81-mysqli php81-session php81-iconv php81-xml
 
 (No packages available to install matching 'php81-openssl' have been found in the repositories)
@@ -33,15 +38,14 @@ pkg install php81-mysqli php81-session php81-iconv php81-xml
 
 In order to automatically renew the certificates, add this line to /etc/periodic.conf:
                                                                                                                                                                                                                                 weekly_certbot_enable="YES"
-                                                                                                                                                                                                           More config details in the certbot periodic script:                                                                                                                                                                                                 /usr/local/etc/periodic/weekly/500.certbot-3.9
+                                                                                                                                                                                                           More config details in the certbot periodic script:
+                                                                                                                                                                                            /usr/local/etc/periodic/weekly/500.certbot-3.9
 
 sysrc nginx_enable="YES"
 
 sysrc php_fpm_enable="YES"
 
 *************************************************
---
-
 
 pkg install vm-bhyve bhyve-firmware grub2-bhyve tmux
 
@@ -69,9 +73,7 @@ nano /vms/.config/system.conf
 
 console="tmux"
 
-
 ************************************
-
 
 gpart create -s GPT ada2
 
@@ -87,6 +89,6 @@ zfs create ztoor/data
 
 zfs set mountpoint=/data ztoor/data
 
-------********************-----------
+********************
 
 adduser
