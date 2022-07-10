@@ -92,3 +92,11 @@ zfs set mountpoint=/data ztoor/data
 ********************
 
 adduser
+
+******
+
+crontab -e
+
+0 0 * * * /usr/local/sbin/logrotate /usr/local/etc/logrotate.conf
+
+crontab -l
