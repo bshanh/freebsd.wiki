@@ -100,3 +100,11 @@ crontab -e
 0 0 * * * /usr/local/sbin/logrotate /usr/local/etc/logrotate.conf
 
 crontab -l
+
+*****
+
+ntpd_enable="YES"
+
+ntpdate_enable="YES"
+
+****
